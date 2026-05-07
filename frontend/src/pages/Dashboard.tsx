@@ -118,7 +118,7 @@ export const Dashboard: React.FC = () => {
               {todos.map((todo) => (
                 <li
                   key={todo.id}
-                  className="group flex items-center justify-between bg-gray-50 p-4 rounded-xl border border-transparent hover:border-indigo-100 transition-all"
+                  className="todo-item group flex items-center justify-between bg-gray-50 p-4 rounded-xl border border-transparent hover:border-indigo-100 transition-all card-shadow"
                 >
                   <div className="flex items-center gap-4 flex-1">
                     <button

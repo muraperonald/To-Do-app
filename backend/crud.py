@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from . import models, schemas, auth
+import models, schemas, auth
 
 def get_user_by_email(db: Session, email: str):
     return db.query(models.User).filter(models.User.email == email).first()
@@ -16,7 +16,7 @@ def get_todos(db: Session, user_id: int):
     return db.query(models.Todo).filter(models.Todo.owner_id == user_id).all()
 
 def create_user_todo(db: Session, todo: schemas.TodoCreate, user_id: int):
-    db_todo = models.Todo(**todo.dict(), owner_id=user_id)
+    db_todo = models.Todo(**todo.model_dump(), owner_id=user_id)
     db.add(db_todo)
     db.commit()
     db.refresh(db_todo)
